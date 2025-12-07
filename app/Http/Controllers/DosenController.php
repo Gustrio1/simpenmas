@@ -102,8 +102,9 @@ class DosenController extends Controller
 
     public function edit($id)
     {
-        $dataDosen = $this->dosen->findOrFail($id);
-        return view('pages.master-admin.master-data.dosen.from-edit-dosen', compact('dataDosen'));
+        $dosen = $this->dosen->findOrFail($id);
+        $data = $this->prodi->all();
+        return view('pages.master-admin.master-data.dosen.from-edit-dosen', compact('dosen', 'data'));
     }
 
     public function ubah(Request $request, $id)

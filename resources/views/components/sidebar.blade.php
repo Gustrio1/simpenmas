@@ -150,6 +150,13 @@
               </li>
               <li>
                 <a
+                  href="{{ route('view-artikel') }}"
+                  class="flex items-center p-2 pl-11 w-full text-base font-medium rounded-lg transition duration-75 text-gray-600  dark:hover:bg-blue-400 dark:hover:text-white"
+                  >Data Scopus dan Sinta</a
+                >
+              </li>
+              <li>
+                <a
                   href="{{ route('view-mitra') }}"
                   class="flex items-center p-2 pl-11 w-full text-base font-medium rounded-lg transition duration-75 text-gray-600  dark:hover:bg-blue-400 dark:hover:text-white"
                   >Jenis Mitra</a

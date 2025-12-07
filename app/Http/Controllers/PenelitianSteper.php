@@ -131,7 +131,13 @@ class PenelitianSteper extends Controller
     public function storeStep4(Request $request)
     {
         $validated = $request->validate([
-            'dokumen' => 'required|mimes:pdf|max:2048'
+            'penelitian_id' => 'required|exists:tb_penelitian,id',
+            'komponen' => 'required|string|max:100',
+            'item' => 'required|string|max:100',
+            'satuan' => 'required|string|max:100',
+            'volume' => 'required|integer',
+            'harga' => 'required|decimal:15,2',
+            'total' => 'required|decimal:15,2'
         ]);
 
         $file = $request->file('dokumen');

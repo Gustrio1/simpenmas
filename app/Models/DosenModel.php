@@ -38,4 +38,9 @@ class DosenModel extends Model
     {
         return $this->hasMany(MemberProposalModel::class, 'dosen_id');
     }
+
+    public function arsip()
+    {
+        return $this->hasMany(ArsipModel::class, 'dosen_id');
+    }
 }

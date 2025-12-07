@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ArsipController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\authController;
 use App\Http\Controllers\RoleController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\FakultasController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PengajuanController;
 use App\Http\Controllers\PenelitianController;
+use App\Http\Controllers\ScopusSintaController;
 
 Route::get('/', [authController::class, 'show'])->name('auth.show');
 Route::post('/login', [authController::class, 'login'])->name('auth.login');
@@ -104,6 +106,13 @@ Route::middleware(['auth', 'role:Admin'])->group(function () {
     Route::get('/administrator/periode/data/{periode}/edit', [PeriodeController::class, 'edit'])->name('edit.periode');
     Route::put('/administrator/periode/data/{periode}/ubah', [PeriodeController::class, 'ubah'])->name('ubah.periode');
     Route::delete('/administrator/periode/data/{periode}/ubah', [PeriodeController::class, 'hapus'])->name('hapus.periode');
+
+    Route::get('/administrator/scopus-sinta/data', [ScopusSintaController::class, 'index'])->name('view-artikel');
+    Route::get('/administrator/scopus-sinta/tambah', [ScopusSintaController::class, 'create'])->name('create.artikel');
+    Route::post('/administrator/scopus-sinta/tambah/baru', [ScopusSintaController::class, 'store'])->name('store.artikel');
+    Route::get('/administrator/scopus-sinta/data/{artikel}/edit', [ScopusSintaController::class, 'edit'])->name('edit.artikel');
+    Route::put('/administrator/scopus-sinta/data/{artikel}/ubah', [ScopusSintaController::class, 'ubah'])->name('ubah.artikel');
+    Route::delete('/administrator/scopus-sinta/data/{artikel}/ubah', [ScopusSintaController::class, 'hapus'])->name('hapus.artikel');
 });
 
 
@@ -139,4 +148,11 @@ Route::middleware(['auth', 'role:Dosen'])->group(function () {
         Route::get('hapus-anggota/{index}', [PenelitianSteper::class, 'hapusAnggota'])
             ->name('penelitian.hapus-anggota');
     });
+
+    Route::get('/administrator/arsip/data', [ArsipController::class, 'index'])->name('view-arsip');
+    Route::get('/administrator/arsip/tambah', [ArsipController::class, 'create'])->name('create.arsip');
+    Route::post('/administrator/arsip/tambah/baru', [ArsipController::class, 'store'])->name('store.arsip');
+    Route::get('/administrator/arsip/data/{arsip}/edit', [ArsipController::class, 'edit'])->name('edit.arsip');
+    Route::put('/administrator/arsip/data/{arsip}/ubah', [ArsipController::class, 'ubah'])->name('ubah.arsip');
+    Route::delete('/administrator/arsip/data/{arsip}/ubah', [ArsipController::class, 'hapus'])->name('hapus.arsip');
 });
